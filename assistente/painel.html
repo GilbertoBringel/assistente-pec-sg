@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Assistente PEC -> Síndrome Gripal</title>
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Assistente PEC → SG</h1>
+      <span class="badge">v1.2.5 · UPA Nova Lima</span>
+    </div>
+    <button id="btn-limpar" type="button" class="btn-secundario" title="Limpar dados">Limpar</button>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Coleta no PEC (TiMed)</h2>
+      <p class="ajuda">Captura <strong>Dados Demográficos</strong> (incluindo Sexo, Raça/Cor, CPF, endereço) e <strong>Histórico do Paciente</strong> (Anamnese).</p>
+      <button id="btn-capturar" type="button" class="btn-primario">Capturar Dados da Tela do PEC</button>
+      <div id="status-pec" class="status"></div>
+      <details id="detalhes-diagnostico" style="margin-top:8px; font-size:11px; color:#475569;">
+        <summary style="cursor:pointer;">Diagnóstico da captura (ver o que foi lido do PEC)</summary>
+        <pre id="diagnostico-pec" style="white-space:pre-wrap; background:#f8fafc; border:1px solid #e2e8f0; padding:6px; border-radius:4px; max-height:140px; overflow:auto; margin-top:4px;"></pre>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>2. Dados Cadastrais</h2>
+      <div class="grid">
+        <label>Unidade Notificadora
+          <input type="text" id="unidade" value="UPA NOVA LIMA" />
+        </label>
+        <label>Data da Notificação
+          <input type="date" id="dataNotificacao" />
+        </label>
+        <label>Boletim (BAE / BE)
+          <input type="text" id="be" placeholder="Ex: 50807" />
+        </label>
+        <label>Prontuário
+          <input type="text" id="prontuario" placeholder="Ex: 460" />
+        </label>
+        <label class="full">Nome Completo
+          <input type="text" id="nome" />
+        </label>
+        <label>Data de Nascimento
+          <input type="date" id="nascimento" />
+        </label>
+        <label>Sexo
+          <select id="sexo">
+            <option value="">—</option>
+            <option value="Feminino">Feminino</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Ignorado">Ignorado</option>
+          </select>
+        </label>
+        <label>Raça / Cor
+          <select id="raca">
+            <option value="">—</option>
+            <option value="Branca">Branca</option>
+            <option value="Preta">Preta</option>
+            <option value="Parda">Parda</option>
+            <option value="Amarela">Amarela</option>
+            <option value="Indígena">Indígena</option>
+            <option value="Ignorado">Ignorado</option>
+          </select>
+        </label>
+        <label>Escolaridade
+          <input type="text" id="escolaridade" />
+        </label>
+        <label>CPF
+          <input type="text" id="cpf" placeholder="Somente números" />
+        </label>
+        <label>CNS (Cartão SUS)
+          <input type="text" id="cns" placeholder="Somente números" />
+        </label>
+        <label>Telefone de Contato
+          <input type="text" id="telefone" placeholder="DDD + número" />
+        </label>
+        <label>UF
+          <input type="text" id="uf" placeholder="MG" />
+        </label>
+        <label class="full">Nome da Mãe
+          <input type="text" id="mae" />
+        </label>
+        <label>CEP
+          <input type="text" id="cep" />
+        </label>
+        <label>Município de Residência
+          <input type="text" id="municipio" />
+        </label>
+        <label class="full">Logradouro / Endereço
+          <input type="text" id="logradouro" />
+        </label>
+        <label>Número
+          <input type="text" id="numero" />
+        </label>
+        <label>Bairro
+          <input type="text" id="bairro" />
+        </label>
+        <label class="full">Complemento
+          <input type="text" id="complemento" />
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Dados Clínicos e Desfecho (Outras Etapas)</h2>
+      <div class="grid">
+        <label>Início dos Sintomas
+          <input type="date" id="inicioSintomas" />
+        </label>
+        <label>Data Entrada / Atendimento
+          <input type="date" id="dataEntrada" />
+        </label>
+        <label class="full">Sintomas Reconhecidos (separados por vírgula)
+          <input type="text" id="sintomas" placeholder="Ex: Tosse, Cefaleia, Mialgia..." />
+        </label>
+        <label>Possui Comorbidades?
+          <select id="temComorbidade">
+            <option value="">Conferir</option>
+            <option value="Não">Não</option>
+            <option value="Sim">Sim</option>
+          </select>
+        </label>
+        <label>Comorbidades (se Sim)
+          <input type="text" id="comorbidadesLista" placeholder="Ex: Hipertensão, Diabetes..." />
+        </label>
+        <label>Teste / Coleta Solicitada?
+          <select id="realizouTeste">
+            <option value="">Conferir</option>
+            <option value="Sim">Sim</option>
+            <option value="Não">Não</option>
+          </select>
+        </label>
+        <label>Tipo de Teste
+          <input type="text" id="tipoTeste" placeholder="Ex: Teste Rápido Antígeno / RT-PCR" />
+        </label>
+        <label class="full">Profissional Atendente
+          <input type="text" id="profissional" />
+        </label>
+        <label>Conselho Regional
+          <input type="text" id="conselho" placeholder="Ex: 113988/MG" />
+        </label>
+        <label>Classificação / Evolução
+          <input type="text" id="situacao" placeholder="Ex: Suspeito / Alta" />
+        </label>
+        <label class="full">Resumo da Anamnese (HMA / HPP / HD / CD)
+          <textarea id="anamneseTexto" rows="4" placeholder="Texto capturado da anamnese..."></textarea>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Preencher Notificação (Todas as Etapas)</h2>
+      <p class="ajuda">Preenche a etapa atual e continua preenchendo automaticamente sempre que você avançar de página no Forms.</p>
+      <div class="acoes">
+        <button id="btn-abrir-forms" type="button" class="btn-secundario">Abrir Formulário Síndrome Gripal</button>
+        <button id="btn-preencher" type="button" class="btn-sucesso">Preencher Etapa Atual do Forms</button>
+      </div>
+      <label class="checkbox-linha">
+        <input type="checkbox" id="auto-etapas" checked />
+        Preencher automaticamente ao avançar etapas
+      </label>
+      <div id="status-forms" class="status"></div>
+    </section>
+  </main>
+
+  <script src="leitor-pec.js"></script>
+  <script src="preenchedor-forms.js"></script>
+  <script src="painel.js"></script>
+</body>
+</html>

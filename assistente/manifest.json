@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Assistente Demográficos & Clínico PEC -> SG",
+  "version": "1.2.5",
+  "description": "Captura rápida de Dados Demográficos e Histórico do Paciente (Anamnese) do PEC (TiMed) para preencher automaticamente todas as etapas do Forms de Síndrome Gripal.",
+  "update_url": "https://raw.githubusercontent.com/GilbertoBringel/assistente-pec-sg/main/updates.xml",
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "tabs",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://pec.ipes.tech/*",
+    "https://docs.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "painel.html"
+  },
+  "action": {
+    "default_title": "Abrir Assistente PEC -> SG"
+  }
+}
